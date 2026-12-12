@@ -55,13 +55,8 @@ async fn offline_account_remains_default_without_microsoft() {
     isolate_launcher_dir();
 
     let mut store = CredentialsStore::default();
-    let msa = fake_microsoft_account("MsaUser");
-    let msa_id = msa.id;
-    store.users.insert(msa_id, msa);
-
     let offline = store.add_offline_account("Steve".into()).unwrap();
     store.default_user = Some(offline.id);
-    store.users.remove(&msa_id);
 
     let account = store.default_account().await.unwrap().unwrap();
     assert_eq!(account.id, offline.id);
