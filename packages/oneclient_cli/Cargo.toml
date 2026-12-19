@@ -27,7 +27,6 @@ oneclient_protocol.workspace = true
 polyio.workspace = true
 
 anyhow.workspace = true
-cargo-packager-updater = "=0.2.3"
 chrono.workspace = true
 clap.workspace = true
 console.workspace = true
