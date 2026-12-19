@@ -10,7 +10,7 @@ use sysinfo::{CpuRefreshKind, MemoryRefreshKind, RefreshKind, System};
 use super::Host;
 use crate::Output;
 use crate::ipc::{self, IpcCommand};
-use crate::output::{accent, dim, good, heading};
+use crate::output::{dim, good, heading};
 
 #[derive(Debug, Clone, Subcommand, Serialize, Deserialize)]
 pub enum TermsCommand {
@@ -175,32 +175,9 @@ pub(super) fn info(out: &Output) -> anyhow::Result<()> {
     Ok(())
 }
 
-pub(super) async fn update(host: Host, out: &Output) -> anyhow::Result<()> {
-    if host == Host::Gui {
-        ipc::send(IpcCommand::CheckUpdate);
-        out.line("OneClient is checking for updates and will offer to install one");
-        return Ok(());
-    }
-
-    let found = tokio::task::spawn_blocking(crate::update::check_for_update).await??;
-    match found {
-        Some(update) => {
-            out.line(format!(
-                "{} OneClient {} is out, you have {}",
-                good("Update:"),
-                update.version,
-                env!("CARGO_PKG_VERSION")
-            ));
-            out.line(format!(
-                "Open OneClient to install it, or download it from {}",
-                accent(crate::update::RELEASES_URL)
-            ));
-        }
-        None => out.line(format!(
-            "OneClient {} is up to date",
-            env!("CARGO_PKG_VERSION")
-        )),
-    }
+pub(super) async fn update(_host: Host, out: &Output) -> anyhow::Result<()> {
+    out.line("Self-updating is disabled in this fork.");
+    out.line("Builds: https://github.com/effggcxx/OneLauncher/actions");
     Ok(())
 }
 
