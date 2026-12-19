@@ -28,7 +28,6 @@ pub enum IpcCommand {
     Stop,
     Quit,
     Refresh,
-    CheckUpdate,
     DeclineTerms,
 }
 
