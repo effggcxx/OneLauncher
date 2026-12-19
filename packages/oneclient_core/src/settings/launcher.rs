@@ -64,7 +64,6 @@ pub const DEFAULT_LIVE_LOG_LINES: usize = 20_000;
 pub struct LauncherSettings {
     pub settings_version: u32,
     pub log_debug: bool,
-    pub auto_update: bool,
     pub crash_reporting: bool,
     pub discord_enabled: bool,
     pub max_concurrent_requests: usize,
@@ -149,7 +148,6 @@ impl Default for LauncherSettings {
         Self {
             settings_version: CURRENT_SETTINGS_VERSION,
             log_debug: false,
-            auto_update: true,
             crash_reporting: true,
             discord_enabled: true,
             max_concurrent_requests: 25,
