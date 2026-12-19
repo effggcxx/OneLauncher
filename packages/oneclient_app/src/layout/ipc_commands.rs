@@ -113,14 +113,6 @@ pub fn use_ipc_commands() {
                         let cloud = dispatch.clone();
                         spawn_global(async move { cloud.refresh_cloud_sync().await });
                     }
-                    IpcCommand::CheckUpdate => {
-                        if let Ok(state) = crate::launcher::state() {
-                            crate::updater::spawn_update_check(
-                                false,
-                                state.services.events.clone(),
-                            );
-                        }
-                    }
                     IpcCommand::DeclineTerms => dispatch.decline_tos(),
                     IpcCommand::Close => platform::close(),
                     IpcCommand::Quit => platform::quit(),
