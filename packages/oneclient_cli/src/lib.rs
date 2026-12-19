@@ -5,7 +5,6 @@ pub mod ipc;
 mod markdown;
 mod output;
 mod run;
-pub mod update;
 
 use std::path::{Path, PathBuf};
 
